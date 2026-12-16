@@ -22,6 +22,7 @@ export const projects: Project[] = [
     accent: '#C0392B',
     techs: ['Chrome API', 'Vanilla JS', 'PTT'],
     status: 'live',
+    url: 'https://chromewebstore.google.com/detail/uyap-tebligat-ptt-takip/fonpafengkihaalljejgnpghgjbdlfpo',
   },
   {
     slug: 'happy-little-ipsum',
@@ -95,6 +96,6 @@ export const projects: Project[] = [
     tag: 'Mobile App',
     accent: '#4ade80',
     techs: ['React Native', 'Pixel Art', 'iOS & Android'],
-    status: 'paused',
+    status: 'in progress',
   },
 ]

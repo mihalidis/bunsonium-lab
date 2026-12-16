@@ -32,7 +32,7 @@ A QR code-powered home inventory app. Stick a code on any shelf, box, or closet,
 ### 🐢 Piksel Pak
 A 16-bit cleaning game. Home chores turned into daily, weekly, and monthly quests, guided by a pixel turtle. Because dishes are more fun when they give you XP.
 
-**Status:** Paused · React Native (iOS & Android)
+**Status:** In development · React Native (iOS & Android)
 
 ### 👻 GhostyRaffle
 A pixel-art secret gift exchange app where no one — not even the host — can see who got matched with whom. Zero data stored, full ghostly vibes.
