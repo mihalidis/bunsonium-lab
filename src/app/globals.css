@@ -7,10 +7,11 @@
 :root {
   --font-bebas: '';
   --font-syne: '';
-  --bg: #160a24;
+  /* near-black with a trace of warmth: the purple lives in the gradient and the atoms, not the page */
+  --bg: #0e0d12;
   --white: #f0eef5;
   --muted: rgba(225, 220, 240, 0.58);
-  --border: rgba(200, 190, 230, 0.10);
+  --border: rgba(235, 230, 245, 0.10);
   --orange: #f4a261;
 }
 
@@ -38,4 +39,4 @@ a { text-decoration: none; color: inherit; }
 
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: #3a3a4a; border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: #34323c; border-radius: 4px; }

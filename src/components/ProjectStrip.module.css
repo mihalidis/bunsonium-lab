@@ -80,8 +80,9 @@
 /* ── Card ──────────────────────────────────────── */
 .projectCard {
   flex: 0 0 340px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border);
+  /* a solid surface one step above the page, so cards read as cards on the near-black background */
+  background: #17161d;
+  border: 1px solid rgba(235, 230, 245, 0.14);
   border-radius: 20px;
   padding: 32px;
   display: flex;
