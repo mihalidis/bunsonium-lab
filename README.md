@@ -42,7 +42,17 @@ A pixel-art secret gift exchange app where no one — not even the host — can 
 ### 📐 PixelTape
 A minimal Chrome extension for frontend developers and QA testers. A ruler that measures any element in two clicks, a native EyeDropper color picker with HEX/RGB/HSL/RGBA output, and a Pesticide-style outline mode for every box on the page. Everything auto-copies to the clipboard. No analytics, no telemetry, no remote APIs — all local via `chrome.storage.local`.
 
-**Status:** In development · Chrome Extension
+**Status:** Live · [Chrome Web Store](https://chromewebstore.google.com/detail/pixeltape-%E2%80%94-%C3%B6l%C3%A7-renk-se%C3%A7/fpcibdfbiahjjkoohceoddpimebjfcmb)
+
+### 🔗 DynamiQR
+A self-hosted dynamic QR code manager. Print the code once and never touch it again — only the URL it redirects to changes. Scan tracking and analytics by country, device, and browser, with no raw IPs stored. Runs on the free tiers of Vercel and Neon.
+
+**Status:** Live · Self-hosted (Next.js, Prisma, Neon)
+
+### ⚒️ DeckForge
+An AI deck builder for Hearthstone. Describe the deck you want to play and get a legal 30-card Standard deck with a code that pastes straight into the game. The model picks the cards; the code decides whether they're allowed.
+
+**Status:** Live · [deck-forge-eosin.vercel.app](https://deck-forge-eosin.vercel.app)
 
 ---
 
@@ -50,7 +60,7 @@ A minimal Chrome extension for frontend developers and QA testers. A ruler that 
 
 The hub itself is built with:
 
-- **Next.js 14** (App Router)
+- **Next.js 16** (App Router)
 - **TypeScript**
 - **CSS Modules** — no Tailwind, no UI libraries, just CSS
 - **Bebas Neue + Syne** — typography doing the heavy lifting
