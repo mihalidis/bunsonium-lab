@@ -51,7 +51,7 @@
 .light:not(.scrolled) .link:hover { color: #1b1230; }
 
 @media (max-width: 600px) {
-  .nav { padding: 16px 20px; gap: 12px; }
+  .nav { padding: 16px 24px; gap: 12px; }
   .logo { font-size: 19px; letter-spacing: 0.05em; }
   .right { gap: 14px; }
   .link { font-size: 11px; letter-spacing: 0.04em; white-space: nowrap; }

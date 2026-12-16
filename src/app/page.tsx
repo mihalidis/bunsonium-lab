@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import AppNav from '@/components/AppNav'
 import AppFooter from '@/components/AppFooter'
 import MoleculeBackground from '@/components/MoleculeBackground'
+import ProjectStrip from '@/components/ProjectStrip'
 import { projects } from '@/lib/projects'
 import styles from './page.module.css'
 import { sharedOpenGraph } from '@/lib/metadata'
@@ -20,11 +20,11 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <>
+    <div className={styles.shell}>
       <MoleculeBackground />
       <AppNav />
 
-      <main>
+      <main className={styles.main}>
         {/* ── Hub Header ───────────────────────── */}
         <div className={styles.hubHeader}>
           <div className={styles.hubInner}>
@@ -44,56 +44,11 @@ export default function HomePage() {
 
         {/* ── Projects ─────────────────────────── */}
         <section id="projeler" className={styles.projectsSection}>
-          <div className={styles.sectionHeader}>
-            <div className={styles.sectionLabel}>Projects</div>
-            <h2 className={styles.sectionTitle}>Making Things.</h2>
-            <p className={styles.sectionDesc}>
-              More on the way. Each one started with a real problem.
-            </p>
-          </div>
-
-          <div className={styles.projectsGrid}>
-            {projects.map((project) => (
-              <Link
-                key={project.slug}
-                href={`/${project.slug}`}
-                className={styles.projectCard}
-                style={{ '--accent': project.accent } as React.CSSProperties}
-              >
-                <div className={styles.cardTop}>
-                  <span className={styles.cardIcon}>{project.icon}</span>
-                  <div className={styles.cardTopRight}>
-                    {project.status && (
-                      <span className={`${styles.statusBadge} ${styles[`status_${project.status.replace(' ', '_')}`]}`}>
-                        {project.status}
-                      </span>
-                    )}
-                    <span className={styles.cardTag}>{project.tag}</span>
-                  </div>
-                </div>
-                <h3 className={styles.cardTitle}>{project.title}</h3>
-                <p className={styles.cardDesc}>{project.desc}</p>
-                <div className={styles.cardFooter}>
-                  <div className={styles.cardTechs}>
-                    {project.techs.map((tech) => (
-                      <span key={tech} className={styles.techBadge}>{tech}</span>
-                    ))}
-                  </div>
-                  <span className={styles.cardArrow}>→</span>
-                </div>
-              </Link>
-            ))}
-
-            {/* "Coming soon" placeholder */}
-            <div className={styles.comingSoon}>
-              <span className={styles.comingSoonIcon}>🚧</span>
-              <p>More projects coming...</p>
-            </div>
-          </div>
+          <ProjectStrip projects={projects} />
         </section>
       </main>
 
       <AppFooter />
-    </>
+    </div>
   )
 }

@@ -1,12 +1,26 @@
+/* Everything on this page starts at the same left edge as the nav logo: 60px, 24px on phones. */
+
+/* Keeps the footer at the bottom of the window when the page is shorter than the screen. */
+.shell {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
 /* ── Hub Header ───────────────────────────────── */
 .hubHeader {
-  padding: 120px 60px 60px;
-  border-bottom: 1px solid var(--border);
+  /* vh terms keep the cards on the first screen of short laptop displays */
+  padding: clamp(92px, 12vh, 116px) 60px clamp(28px, 4vh, 40px);
 }
 
 .hubInner {
-  max-width: 1200px;
-  margin: 0 auto;
   animation: fadeUp 0.7s ease both;
 }
 
@@ -22,7 +36,7 @@
   border: 1px solid var(--border);
   border-radius: 100px;
   padding: 7px 18px;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .tagDot {
@@ -36,7 +50,7 @@
 
 .hubTitle {
   font-family: var(--font-bebas), sans-serif;
-  font-size: clamp(52px, 7vw, 90px);
+  font-size: clamp(52px, min(6.4vw, 10.5vh), 96px);
   line-height: 0.92;
   letter-spacing: 0.03em;
   margin-bottom: 18px;
@@ -57,242 +71,7 @@
 
 /* ── Projects ──────────────────────────────────── */
 .projectsSection {
-  padding: 80px 60px 140px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.sectionHeader {
-  margin-bottom: 56px;
-}
-
-.sectionLabel {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--orange);
-  margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.sectionLabel::before {
-  content: '';
-  display: block;
-  width: 22px;
-  height: 1px;
-  background: var(--orange);
-}
-
-.sectionTitle {
-  font-family: var(--font-bebas), sans-serif;
-  font-size: clamp(48px, 6vw, 72px);
-  letter-spacing: 0.04em;
-  line-height: 1;
-  margin-bottom: 14px;
-}
-
-.sectionDesc {
-  font-size: 15px;
-  color: var(--muted);
-  max-width: 440px;
-  line-height: 1.7;
-}
-
-.projectsGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 16px;
-}
-
-.projectCard {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  cursor: pointer;
-  transition: border-color 0.3s, background 0.3s, transform 0.3s;
-  position: relative;
-  overflow: hidden;
-}
-
-.projectCard::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 8%, transparent), transparent 60%);
-  opacity: 0;
-  transition: opacity 0.3s;
-  border-radius: 20px;
-}
-
-.projectCard:hover {
-  border-color: var(--accent);
-  transform: translateY(-5px);
-}
-
-.projectCard:hover::before { opacity: 1; }
-
-.cardTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.cardTopRight {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-}
-
-.statusBadge {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border-radius: 100px;
-  padding: 3px 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.statusBadge::before {
-  content: '';
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.8;
-}
-
-.status_testing {
-  color: #f59e0b;
-  background: rgba(245, 158, 11, 0.1);
-  border: 1px solid rgba(245, 158, 11, 0.2);
-}
-
-.status_live {
-  color: #4ade80;
-  background: rgba(74, 222, 128, 0.1);
-  border: 1px solid rgba(74, 222, 128, 0.2);
-}
-
-.status_in_progress {
-  color: #60a5fa;
-  background: rgba(96, 165, 250, 0.1);
-  border: 1px solid rgba(96, 165, 250, 0.2);
-}
-
-.status_paused {
-  color: var(--muted);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border);
-}
-
-.status_in_review {
-  color: #c084fc;
-  background: rgba(192, 132, 252, 0.1);
-  border: 1px solid rgba(192, 132, 252, 0.2);
-}
-
-.status_archived {
-  color: #78716c;
-  background: rgba(120, 113, 108, 0.1);
-  border: 1px solid rgba(120, 113, 108, 0.2);
-}
-
-.cardIcon { font-size: 34px; }
-
-.cardTag {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border);
-  border-radius: 100px;
-  padding: 4px 12px;
-}
-
-.cardTitle {
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.25;
-  position: relative;
-  z-index: 1;
-}
-
-.cardDesc {
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.65;
-  flex: 1;
-  position: relative;
-  z-index: 1;
-}
-
-.cardFooter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 4px;
-  position: relative;
-  z-index: 1;
-}
-
-.cardTechs { display: flex; gap: 6px; flex-wrap: wrap; }
-
-.techBadge {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--muted);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 3px 8px;
-}
-
-.cardArrow {
-  font-size: 18px;
-  color: var(--muted);
-  transition: color 0.2s, transform 0.2s;
-  flex-shrink: 0;
-}
-
-.projectCard:hover .cardArrow {
-  color: var(--accent);
-  transform: translateX(5px);
-}
-
-/* coming soon card */
-.comingSoon {
-  background: rgba(255, 255, 255, 0.01);
-  border: 1px dashed rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 200px;
-}
-
-.comingSoonIcon { font-size: 28px; opacity: 0.4; }
-
-.comingSoon p {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.55);
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  padding: 0 0 48px;
 }
 
 /* ── Animations ────────────────────────────────── */
@@ -309,7 +88,6 @@
 
 /* ── Responsive ────────────────────────────────── */
 @media (max-width: 768px) {
-  .hubHeader { padding: 100px 24px 48px; }
-  .projectsSection { padding: 60px 24px 100px; }
-  .projectsGrid { grid-template-columns: 1fr; }
+  .hubHeader { padding: 104px 24px 32px; }
+  .projectsSection { padding: 0 0 56px; }
 }
