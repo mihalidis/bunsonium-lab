@@ -1,14 +1,31 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { Pacifico, Lora } from 'next/font/google'
 import AppNav from '@/components/AppNav'
 import AppFooter from '@/components/AppFooter'
 import styles from './page.module.css'
+import { sharedOpenGraph } from '@/lib/metadata'
+
+const pacifico = Pacifico({
+  weight: '400',
+  subsets: ['latin'],
+  variable: '--font-pacifico',
+  display: 'swap',
+})
+
+const lora = Lora({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-lora',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   title: 'Happy Little Ipsum — Bob Ross-Inspired Lorem Ipsum Generator',
   description:
     'Generate placeholder text with Bob Ross quotes. Two modes: Paragraphs and Quotes. One-click copy.',
   openGraph: {
+    ...sharedOpenGraph,
     title: 'Happy Little Ipsum',
     description: 'Boring placeholder text? Not in my happy little world.',
     type: 'website',
@@ -20,7 +37,7 @@ export default function HappyLittleIpsumPage() {
     <>
       <AppNav />
 
-      <div className={styles.page}>
+      <main className={`${styles.page} ${pacifico.variable} ${lora.variable}`}>
 
         {/* ── Hero ───────────────────────────── */}
         <section className={styles.hero}>
@@ -181,7 +198,7 @@ export default function HappyLittleIpsumPage() {
           </div>
         </section>
 
-      </div>
+      </main>
 
       <AppFooter />
     </>
@@ -202,10 +219,10 @@ function PaletteIcon() {
   )
 }
 
-/* Faithful reproduction of the actual app UI */
+/* Faithful reproduction of the actual app UI — a static picture, so nothing in it is focusable */
 function AppSim() {
   return (
-    <div className={styles.appSim}>
+    <div className={styles.appSim} aria-hidden="true">
       {/* Sky + tree background inside the mockup */}
       <div className={styles.appBg}>
         <div className={styles.appSky} />
@@ -223,21 +240,21 @@ function AppSim() {
         {/* Controls row */}
         <div className={styles.controls}>
           <div className={styles.modeToggle}>
-            <button className={`${styles.modeBtn} ${styles.modeBtnActive}`}>Paragraphs</button>
-            <button className={styles.modeBtn}>Quotes</button>
+            <span className={`${styles.modeBtn} ${styles.modeBtnActive}`}>Paragraphs</span>
+            <span className={styles.modeBtn}>Quotes</span>
           </div>
           <div className={styles.counter}>
-            <button className={styles.counterBtn}>−</button>
+            <span className={styles.counterBtn}>−</span>
             <span className={styles.counterVal}>3</span>
-            <button className={styles.counterBtn}>+</button>
+            <span className={styles.counterBtn}>+</span>
           </div>
-          <button className={styles.generateBtn}>Regenerate</button>
+          <span className={styles.generateBtn}>Regenerate</span>
         </div>
 
         {/* Output label + copy all */}
         <div className={styles.outputHeader}>
           <span className={styles.outputLabel}>3 PARAGRAPHS</span>
-          <button className={styles.copyAllBtn}>Copy All</button>
+          <span className={styles.copyAllBtn}>Copy All</span>
         </div>
 
         {/* Output cards */}
@@ -245,14 +262,14 @@ function AppSim() {
           <p className={styles.outputText}>
             Let&rsquo;s build a happy little cloud. Let&rsquo;s build some happy little trees. Let&rsquo;s make some happy little clouds that just float around and have a good time.
           </p>
-          <button className={styles.copyBtn}>Copy</button>
+          <span className={styles.copyBtn}>Copy</span>
         </div>
 
         <div className={styles.outputCard}>
           <p className={styles.outputText}>
             All you need to paint is a few tools, a little instruction, and a vision in your mind. We don&rsquo;t make mistakes, just happy little accidents.
           </p>
-          <button className={styles.copyBtn}>Copy</button>
+          <span className={styles.copyBtn}>Copy</span>
         </div>
       </div>
     </div>

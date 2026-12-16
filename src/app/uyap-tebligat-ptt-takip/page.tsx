@@ -5,6 +5,7 @@ import AppNav from '@/components/AppNav'
 import AppFooter from '@/components/AppFooter'
 import ChromeButton from '@/components/ChromeButton'
 import styles from './page.module.css'
+import { sharedOpenGraph } from '@/lib/metadata'
 
 const CHROME_WEB_STORE_URL =
   'https://chromewebstore.google.com/detail/uyap-tebligat-ptt-takip/fonpafengkihaalljejgnpghgjbdlfpo'
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
   description:
     'UYAP üzerindeki PTT tebligat barkodlarını otomatik okuyup sorgulayan ücretsiz Chrome uzantısı.',
   openGraph: {
+    ...sharedOpenGraph,
     title: 'UYAP Tebligat PTT Takip',
     description: 'Otomatik barkod okuma, anında PTT sorgulama.',
     type: 'website',
@@ -25,7 +27,7 @@ export default function UyapPage() {
     <>
       <AppNav />
 
-      <div className={styles.page}>
+      <main lang="tr" className={styles.page}>
 
         {/* ── Hero ───────────────────────────── */}
         <section className={styles.hero}>
@@ -86,7 +88,7 @@ export default function UyapPage() {
                       fill
                       sizes="(max-width: 520px) 100vw, (max-width: 980px) 46vw, 440px"
                       className={styles.screenshotImg}
-                      priority
+                      preload
                     />
                   </div>
                   <div className={styles.screenshotFrame}>
@@ -189,7 +191,7 @@ export default function UyapPage() {
             />
           </div>
         </section>
-      </div>
+      </main>
 
       <AppFooter />
     </>
@@ -249,7 +251,6 @@ function FaqList() {
 }
 
 function FaqItem({ q, a }: { q: string; a: string }) {
-  'use client'
   return (
     <details className={styles.faqItem}>
       <summary className={styles.faqQuestion}>

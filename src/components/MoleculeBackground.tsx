@@ -38,7 +38,8 @@ export default function MoleculeBackground() {
 
     const resize = () => {
       width = window.innerWidth
-      height = document.documentElement.scrollHeight
+      // The canvas is position: fixed, so it only ever needs to cover the viewport.
+      height = window.innerHeight
       canvas.width = width * dpr
       canvas.height = height * dpr
       canvas.style.width = width + 'px'
@@ -59,7 +60,9 @@ export default function MoleculeBackground() {
       }))
     }
 
-    const draw = () => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+    const render = () => {
       ctx.clearRect(0, 0, width, height)
       const atoms = atomsRef.current
 
@@ -95,35 +98,48 @@ export default function MoleculeBackground() {
         ctx.beginPath()
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2)
         ctx.fill()
+      }
+    }
 
+    const tick = () => {
+      render()
+      for (const a of atomsRef.current) {
         a.x += a.vx
         a.y += a.vy
         if (a.x < 0 || a.x > width) a.vx *= -1
         if (a.y < 0 || a.y > height) a.vy *= -1
       }
-
-      animRef.current = requestAnimationFrame(draw)
+      animRef.current = requestAnimationFrame(tick)
     }
 
-    resize()
-    initAtoms()
-    draw()
+    // With reduced motion the molecules are drawn once and stay still.
+    const start = () => {
+      cancelAnimationFrame(animRef.current)
+      if (reducedMotion.matches) render()
+      else tick()
+    }
 
-    const resizeObserver = new ResizeObserver(() => {
+    const onResize = () => {
       resize()
       // keep atoms but clamp them into the new viewport
       for (const a of atomsRef.current) {
         if (a.x > width) a.x = width
         if (a.y > height) a.y = height
       }
-    })
-    resizeObserver.observe(document.documentElement)
-    window.addEventListener('resize', resize)
+      if (reducedMotion.matches) render()
+    }
+
+    resize()
+    initAtoms()
+    start()
+
+    window.addEventListener('resize', onResize)
+    reducedMotion.addEventListener('change', start)
 
     return () => {
       cancelAnimationFrame(animRef.current)
-      window.removeEventListener('resize', resize)
-      resizeObserver.disconnect()
+      window.removeEventListener('resize', onResize)
+      reducedMotion.removeEventListener('change', start)
     }
   }, [])
 

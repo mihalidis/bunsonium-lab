@@ -5,6 +5,7 @@ import { Nunito, DM_Mono } from 'next/font/google'
 import AppNav from '@/components/AppNav'
 import AppFooter from '@/components/AppFooter'
 import styles from './page.module.css'
+import { sharedOpenGraph } from '@/lib/metadata'
 
 const nunito = Nunito({
   subsets: ['latin'],
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
   description:
     'A minimal Chrome extension for frontend developers and QA testers. Ruler, color picker, and full-page outline mode — all one click away.',
   openGraph: {
+    ...sharedOpenGraph,
     title: 'PixelTape — Measure. Pick. Debug. Instantly.',
     description:
       'Ruler, color picker, and outline mode for any webpage. Free Chrome extension.',
@@ -38,9 +40,9 @@ export const metadata: Metadata = {
 export default function PixelTapePage() {
   return (
     <>
-      <AppNav />
+      <AppNav theme="light" />
 
-      <div className={`${styles.page} ${nunito.variable} ${dmMono.variable}`}>
+      <main className={`${styles.page} ${nunito.variable} ${dmMono.variable}`}>
         {/* ── Hero ─────────────────────────────── */}
         <section className={styles.hero}>
           <div className={styles.heroBg} />
@@ -49,7 +51,7 @@ export default function PixelTapePage() {
           <div className={styles.blobC} />
 
           <div className={styles.heroInner}>
-            <div className={styles.heroCopy}>
+            <div>
               <Link href="/" className={styles.backLink}>
                 ← All Projects
               </Link>
@@ -109,7 +111,7 @@ export default function PixelTapePage() {
                     width={320}
                     height={520}
                     className={styles.popupImg}
-                    priority
+                    preload
                   />
                 </div>
 
@@ -200,9 +202,10 @@ export default function PixelTapePage() {
               <div className={styles.shotFrameLavender}>
                 <Image
                   src="/pikseltapeassets/app-screenshot-2.png"
-                  alt="Outline mode applied to a webpage"
-                  width={720}
-                  height={440}
+                  alt="PixelTape ruler overlay measuring an element"
+                  width={1742}
+                  height={948}
+                  sizes="(max-width: 900px) 100vw, 560px"
                   className={styles.shotImg}
                 />
               </div>
@@ -230,8 +233,9 @@ export default function PixelTapePage() {
                 <Image
                   src="/pikseltapeassets/app-popup-screenshot-3.png"
                   alt="PixelTape popup showing saved swatches"
-                  width={720}
-                  height={440}
+                  width={682}
+                  height={876}
+                  sizes="(max-width: 900px) 100vw, 560px"
                   className={styles.shotImg}
                 />
               </div>
@@ -257,9 +261,10 @@ export default function PixelTapePage() {
               <div className={styles.shotFrameMint}>
                 <Image
                   src="/pikseltapeassets/app-screenshot-1.png"
-                  alt="PixelTape ruler overlay measuring an element"
-                  width={720}
-                  height={440}
+                  alt="Outline mode applied to a webpage"
+                  width={3004}
+                  height={1924}
+                  sizes="(max-width: 900px) 100vw, 560px"
                   className={styles.shotImg}
                 />
               </div>
@@ -282,7 +287,7 @@ export default function PixelTapePage() {
               ].map((p) => (
                 <div key={p.t} className={styles.privacyCard}>
                   <div className={styles.privacyCheck}>{p.k}</div>
-                  <h4>{p.t}</h4>
+                  <h3>{p.t}</h3>
                   <p>{p.d}</p>
                 </div>
               ))}
@@ -292,7 +297,7 @@ export default function PixelTapePage() {
               <code className={styles.inlineCode}>chrome.storage.local</code>.
               Source code is fully open and readable on{' '}
               <a
-                href="https://github.com/mihalidis/PixelTape"
+                href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.inlineLink}
@@ -336,7 +341,7 @@ export default function PixelTapePage() {
             </a>
           </div>
         </section>
-      </div>
+      </main>
 
       <AppFooter />
     </>

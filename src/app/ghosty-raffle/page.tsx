@@ -1,15 +1,25 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import { Lora } from 'next/font/google'
 import AppNav from '@/components/AppNav'
 import AppFooter from '@/components/AppFooter'
 import styles from './page.module.css'
+import { sharedOpenGraph } from '@/lib/metadata'
+
+const lora = Lora({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-lora',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   title: 'GhostyRaffle — Private Secret Gift Exchange',
   description:
     'A pixel-art secret gift exchange app where no one — not even the host — can see who got matched with whom.',
   openGraph: {
+    ...sharedOpenGraph,
     title: 'GhostyRaffle',
     description: 'Secret gift exchange. Zero data stored. Full pixel-art vibes.',
     type: 'website',
@@ -21,7 +31,7 @@ export default function GhostyRafflePage() {
     <>
       <AppNav />
 
-      <div className={styles.page}>
+      <main className={`${styles.page} ${lora.variable}`}>
 
         {/* ── Hero ───────────────────────────── */}
         <section className={styles.hero}>
@@ -83,10 +93,11 @@ export default function GhostyRafflePage() {
                 <Image
                   src="/ghostyRaffle.png"
                   alt="GhostyRaffle app screenshot"
-                  width={720}
-                  height={460}
+                  width={2752}
+                  height={1536}
+                  sizes="(max-width: 768px) 100vw, 720px"
                   className={styles.screenshotImg}
-                  priority
+                  preload
                 />
               </div>
             </div>
@@ -175,7 +186,7 @@ export default function GhostyRafflePage() {
           </div>
         </section>
 
-      </div>
+      </main>
 
       <AppFooter />
     </>

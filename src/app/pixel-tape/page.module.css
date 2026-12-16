@@ -11,6 +11,10 @@
   --pink-500: #ec407a;
   --mint-100: #d4f5ec;
   --mint-500: #4caf96;
+  /* text-safe tints: ≥4.5:1 on their 100-level backgrounds and on white */
+  --pink-700: #c2185b;
+  --mint-700: #1a6b56;
+  --step-num: #72619c;
   --deep:  #3d2f6b;
   --muted: #9b8dbf;
   --soft:  #c4b8e0;
@@ -55,7 +59,7 @@
   gap: 6px;
   font-size: 13px;
   font-weight: 700;
-  color: var(--lav-400);
+  color: var(--lav-500);
   background: rgba(255,255,255,0.75);
   border: 1px solid var(--lav-200);
   border-radius: 10px;
@@ -174,7 +178,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: linear-gradient(135deg, #9575cd 0%, #5c42a8 100%);
+  background: linear-gradient(135deg, #7e57c2 0%, #5c42a8 100%);
   color: #ffffff;
   font-family: var(--font-nunito), sans-serif;
   font-size: 15px;
@@ -339,7 +343,7 @@
   font-weight: 800;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--lav-400);
+  color: var(--lav-500);
   background: var(--lav-50);
   border: 1px solid var(--lav-200);
   padding: 6px 14px;
@@ -429,8 +433,8 @@
   border-radius: 10px;
   display: inline-block;
 }
-.pink .featureMini { color: var(--pink-500); background: var(--pink-100); border-color: #f8d6e6; }
-.mint .featureMini { color: var(--mint-500); background: var(--mint-100); border-color: #bfe9db; }
+.pink .featureMini { color: var(--pink-700); background: var(--pink-100); border-color: #f8d6e6; }
+.mint .featureMini { color: var(--mint-700); background: var(--mint-100); border-color: #bfe9db; }
 
 /* ── How it works ───────────────────────────── */
 .stepsRow {
@@ -458,7 +462,7 @@
   font-family: var(--font-dm-mono), monospace;
   font-size: 13px;
   font-weight: 500;
-  color: var(--soft);
+  color: var(--step-num);
   margin-bottom: 18px;
 }
 .stepIcon {
@@ -596,7 +600,7 @@
 .privacyInner .sectionLabel {
   background: #ffffff;
   border-color: #bfe9db;
-  color: var(--mint-500);
+  color: var(--mint-700);
 }
 .privacyTitle {
   font-size: clamp(32px, 4.5vw, 54px);
@@ -624,7 +628,7 @@
   font-size: 32px;
   margin-bottom: 12px;
 }
-.privacyCard h4 {
+.privacyCard h3 {
   font-size: 18px;
   font-weight: 800;
   color: var(--deep);

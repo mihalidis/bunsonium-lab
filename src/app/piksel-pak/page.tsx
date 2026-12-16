@@ -3,12 +3,14 @@ import Link from 'next/link'
 import AppNav from '@/components/AppNav'
 import AppFooter from '@/components/AppFooter'
 import styles from './page.module.css'
+import { sharedOpenGraph } from '@/lib/metadata'
 
 export const metadata: Metadata = {
   title: 'Piksel Pak — Retro Temizlik Macerası',
   description:
     'Turn home chores into epic 16-bit quests. Daily routines, weekly missions, and monthly boss fights — guided by a pixel turtle.',
   openGraph: {
+    ...sharedOpenGraph,
     title: 'Piksel Pak',
     description: 'Cleaning is boring. Questing is not.',
     type: 'website',
@@ -20,7 +22,7 @@ export default function PikselPakPage() {
     <>
       <AppNav />
 
-      <div className={styles.page}>
+      <main className={styles.page}>
 
         {/* ── Hero ───────────────────────────── */}
         <section className={styles.hero}>
@@ -50,7 +52,7 @@ export default function PikselPakPage() {
               </h1>
             </div>
 
-            <p className={styles.heroTagline}>RETRO TEMİZLİK MACERASI</p>
+            <p lang="tr" className={styles.heroTagline}>RETRO TEMİZLİK MACERASI</p>
 
             <p className={styles.heroSub}>
               Cleaning is boring. Questing is not. Turn every chore into a 16-bit adventure,
@@ -111,10 +113,10 @@ export default function PikselPakPage() {
                   <div className={styles.questIcon}>{mode.icon}</div>
                   <div className={styles.questTier}>{mode.tier}</div>
                 </div>
-                <h3 className={styles.questTitle}>{mode.title}</h3>
+                <h3 lang="tr" className={styles.questTitle}>{mode.title}</h3>
                 <p className={styles.questSubtitle}>{mode.subtitle}</p>
                 <p className={styles.questDesc}>{mode.desc}</p>
-                <div className={styles.questTasks}>
+                <div lang="tr" className={styles.questTasks}>
                   {mode.tasks.map((task) => (
                     <div key={task} className={styles.questTask}>
                       <span className={styles.pixelCheck} />
@@ -189,7 +191,7 @@ export default function PikselPakPage() {
           </div>
         </section>
 
-      </div>
+      </main>
 
       <AppFooter />
     </>

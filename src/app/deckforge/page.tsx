@@ -5,6 +5,7 @@ import { Spectral, Manrope, JetBrains_Mono } from 'next/font/google'
 import AppNav from '@/components/AppNav'
 import AppFooter from '@/components/AppFooter'
 import styles from './page.module.css'
+import { sharedOpenGraph } from '@/lib/metadata'
 
 const APP_URL = 'https://deck-forge-eosin.vercel.app'
 
@@ -35,6 +36,7 @@ export const metadata: Metadata = {
   description:
     'Describe the deck you want to play and get a legal 30-card Standard deck with a code that pastes straight into Hearthstone. Live card data, deterministic validation, no database.',
   openGraph: {
+    ...sharedOpenGraph,
     title: 'DeckForge — Describe the deck. We forge it.',
     description:
       'AI deck builder for Hearthstone. Legal 30-card Standard decks, one-click deck codes, explained card choices.',
@@ -47,7 +49,7 @@ export default function DeckForgePage() {
     <>
       <AppNav />
 
-      <div className={`${styles.page} ${spectral.variable} ${manrope.variable} ${jetbrains.variable}`}>
+      <main className={`${styles.page} ${spectral.variable} ${manrope.variable} ${jetbrains.variable}`}>
         <div className={styles.grain} aria-hidden="true" />
 
         {/* ── Hero ───────────────────────────── */}
@@ -106,8 +108,9 @@ export default function DeckForgePage() {
                   alt="DeckForge result: a Budget Face Hunter deck with mana curve, copy deck code button and the full card list"
                   width={1800}
                   height={1125}
+                  sizes="(max-width: 1024px) 100vw, 980px"
                   className={styles.screenshotImg}
-                  priority
+                  preload
                 />
               </div>
             </div>
@@ -151,7 +154,7 @@ export default function DeckForgePage() {
                   <span className={`${styles.stepIcon} ${i < 2 ? styles.stepDone : ''} ${i === 2 ? styles.stepLive : ''}`}>
                     {i < 2 ? <CheckIcon /> : null}
                   </span>
-                  <div className={styles.stepBody}>
+                  <div>
                     <div className={styles.stepTitle}>{step.title}</div>
                     <div className={styles.stepDesc}>{step.desc}</div>
                   </div>
@@ -169,6 +172,7 @@ export default function DeckForgePage() {
                 alt="DeckForge forging screen with the live step tracker"
                 width={1800}
                 height={1125}
+                sizes="(max-width: 1024px) 100vw, 560px"
                 className={styles.screenshotImg}
               />
             </div>
@@ -217,6 +221,7 @@ export default function DeckForgePage() {
                 alt="The 'Why these cards' panel explaining the game plan and core synergy of the deck"
                 width={1800}
                 height={1125}
+                sizes="(max-width: 768px) 100vw, 1100px"
                 className={styles.screenshotImg}
               />
               <figcaption>Why these cards — game plan, synergies, mulligan</figcaption>
@@ -227,6 +232,7 @@ export default function DeckForgePage() {
                 alt="An Elemental Shaman deck with mana curve and verified-by-Blizzard badge"
                 width={1800}
                 height={1020}
+                sizes="(max-width: 768px) 100vw, 540px"
                 className={styles.screenshotImg}
               />
               <figcaption>Mana curve, dust cost, verified by Blizzard</figcaption>
@@ -237,6 +243,7 @@ export default function DeckForgePage() {
                 alt="DeckForge landing page with the prompt box and class chips"
                 width={1800}
                 height={1125}
+                sizes="(max-width: 768px) 100vw, 540px"
                 className={styles.screenshotImg}
               />
               <figcaption>Prompt box, 11 class chips, example prompts</figcaption>
@@ -281,7 +288,7 @@ export default function DeckForgePage() {
             </p>
           </div>
         </section>
-      </div>
+      </main>
 
       <AppFooter />
     </>

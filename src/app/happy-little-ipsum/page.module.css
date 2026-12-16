@@ -206,6 +206,10 @@
 
 .browserUrl {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   background: rgba(255,255,255,0.05);
   border-radius: 6px;
   padding: 5px 12px;
@@ -355,7 +359,7 @@
   border-radius: 7px;
   cursor: pointer;
   background: transparent;
-  color: rgba(58,107,72,0.6);
+  color: rgba(42,80,53,0.88);
   font-family: var(--font-syne), sans-serif;
   transition: background 0.2s, color 0.2s;
   white-space: nowrap;
@@ -420,13 +424,13 @@
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--green);
+  color: var(--green-dim);
 }
 
 .copyAllBtn {
   font-size: 11px;
   font-weight: 600;
-  color: var(--green);
+  color: var(--green-dim);
   background: rgba(255,255,255,0.65);
   border: 1px solid rgba(58,107,72,0.2);
   border-radius: 8px;
@@ -456,10 +460,11 @@
 
 .copyBtn {
   display: block;
+  width: fit-content;
   margin-left: auto;
   font-size: 11px;
   font-weight: 600;
-  color: rgba(58,107,72,0.7);
+  color: var(--green-dim);
   background: rgba(255,255,255,0.7);
   border: 1px solid rgba(58,107,72,0.18);
   border-radius: 8px;
@@ -746,4 +751,11 @@
   .demoQuoteMark { font-size: 72px; }
   .controls { flex-wrap: wrap; }
   .appContent { padding: 20px 16px 16px; }
+}
+
+/* ── Narrow phones ────────────────────────────── */
+@media (max-width: 480px) {
+  .statsBar { flex-wrap: wrap; row-gap: 22px; padding-left: 16px; padding-right: 16px; }
+  .statItem { flex: 0 0 50%; max-width: none; padding: 0 8px; }
+  .statItem:nth-child(odd)::before { display: none; }
 }

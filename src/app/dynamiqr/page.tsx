@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
+import { useId } from 'react'
 import Link from 'next/link'
 import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google'
 import AppNav from '@/components/AppNav'
 import AppFooter from '@/components/AppFooter'
 import styles from './page.module.css'
+import { sharedOpenGraph } from '@/lib/metadata'
 
 const CONTACT_URL = 'https://www.linkedin.com/in/pinarsuvacoglu/'
 
@@ -26,6 +28,7 @@ export const metadata: Metadata = {
   description:
     'Kendi sunucunuzda çalışan dinamik QR kod yönetim sistemi. Basılan QR asla değişmez — sadece yönlendirdiği hedef URL değişir. Scan tracking, analytics, çok kullanıcılı panel.',
   openGraph: {
+    ...sharedOpenGraph,
     title: 'DynamiQR — QR kodun sabit, hedefi senin kontrolünde.',
     description:
       'Self-hosted dinamik QR yönetimi: yönlendirme, tarama takibi ve analytics. Türkçe arayüz, dark mode.',
@@ -36,9 +39,9 @@ export const metadata: Metadata = {
 export default function DynamiQrPage() {
   return (
     <>
-      <AppNav />
+      <AppNav theme="light" />
 
-      <div className={`${styles.page} ${jakarta.variable} ${jetbrains.variable}`}>
+      <main lang="tr" className={`${styles.page} ${jakarta.variable} ${jetbrains.variable}`}>
         {/* ── Hero ─────────────────────────────── */}
         <section className={styles.hero}>
           <div className={styles.heroBg} />
@@ -47,7 +50,7 @@ export default function DynamiQrPage() {
           <div className={styles.glowB} />
 
           <div className={styles.heroInner}>
-            <div className={styles.heroCopy}>
+            <div>
               <Link href="/" className={styles.backLink}>
                 ← Tüm Projeler
               </Link>
@@ -288,7 +291,7 @@ export default function DynamiQrPage() {
               {privacyCards.map((p) => (
                 <div key={p.title} className={styles.privacyCard}>
                   <div className={styles.privacyCheck}>{p.icon}</div>
-                  <h4>{p.title}</h4>
+                  <h3>{p.title}</h3>
                   <p>{p.desc}</p>
                 </div>
               ))}
@@ -304,7 +307,7 @@ export default function DynamiQrPage() {
         {/* ── Setup ────────────────────────────── */}
         <section className={styles.setup}>
           <div className={styles.setupInner}>
-            <div className={styles.setupCopy}>
+            <div>
               <div className={styles.sectionLabel}>Kurulum</div>
               <h2 className={styles.setupTitle}>Dört komut, bir panel.</h2>
               <p className={styles.setupDesc}>
@@ -388,7 +391,7 @@ export default function DynamiQrPage() {
             </p>
           </div>
         </section>
-      </div>
+      </main>
 
       <AppFooter />
     </>
@@ -444,7 +447,7 @@ function QrGlyph({ size = 120 }: { size?: number }) {
 
 function AppChrome({ page, children }: { page: string; children: React.ReactNode }) {
   return (
-    <div className={styles.app}>
+    <div className={styles.app} role="img" aria-label={`DynamiQR paneli: ${page} ekranı`}>
       <aside className={styles.appSide}>
         <div className={styles.appBrand}>
           <span className={styles.appLogo}>
@@ -479,11 +482,13 @@ function AppChrome({ page, children }: { page: string; children: React.ReactNode
 }
 
 function DashboardMock() {
+  // Rendered twice on the page, so the gradient id must be unique per instance.
+  const areaId = useId()
   return (
     <AppChrome page="Dashboard">
       <div className={styles.appHead}>
         <div>
-          <h4>Dashboard</h4>
+          <div className={styles.appHeadTitle}>Dashboard</div>
           <p>QR kodlarınızın genel görünümü</p>
         </div>
         <span className={styles.appBtn}>+ Yeni QR</span>
@@ -516,7 +521,7 @@ function DashboardMock() {
           aria-hidden
         >
           <defs>
-            <linearGradient id="dqArea" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id={areaId} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#6366f1" stopOpacity="0.28" />
               <stop offset="100%" stopColor="#6366f1" stopOpacity="0" />
             </linearGradient>
@@ -535,7 +540,7 @@ function DashboardMock() {
           ))}
           <path
             d={`${AREA_PATH} L600,150 L0,150 Z`}
-            fill="url(#dqArea)"
+            fill={`url(#${areaId})`}
           />
           <path
             d={AREA_PATH}
@@ -556,7 +561,7 @@ function TableMock() {
     <AppChrome page="QR Kodlar">
       <div className={styles.appHead}>
         <div>
-          <h4>QR Kodlar</h4>
+          <div className={styles.appHeadTitle}>QR Kodlar</div>
           <p>Hedef URL&apos;yi dilediğiniz zaman değiştirebilirsiniz.</p>
         </div>
         <span className={styles.appBtn}>+ Yeni QR</span>
@@ -619,7 +624,7 @@ function AnalyticsMock() {
     <AppChrome page="Analytics">
       <div className={styles.appHead}>
         <div>
-          <h4>Analytics</h4>
+          <div className={styles.appHeadTitle}>Analytics</div>
           <p>Tarama istatistikleri ve dağılımlar</p>
         </div>
         <span className={styles.segmented}>

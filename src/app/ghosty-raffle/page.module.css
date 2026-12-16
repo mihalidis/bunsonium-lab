@@ -130,8 +130,8 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: linear-gradient(135deg, var(--purple), var(--purple-dim));
-  color: var(--white);
+  background: linear-gradient(135deg, #9333ea, #6d28d9);
+  color: #fff;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -191,6 +191,10 @@
 
 .browserUrl {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   background: rgba(255,255,255,0.05);
   border-radius: 6px;
   padding: 5px 12px;
@@ -475,4 +479,11 @@
   .stepCard:first-child { border-radius: 20px 20px 0 0; }
   .stepCard:last-child  { border-radius: 0 0 20px 20px; }
   .featuresGrid { grid-template-columns: 1fr; }
+}
+
+/* ── Narrow phones ────────────────────────────── */
+@media (max-width: 480px) {
+  .statsBar { flex-wrap: wrap; row-gap: 22px; padding-left: 16px; padding-right: 16px; }
+  .statItem { flex: 0 0 50%; max-width: none; padding: 0 8px; }
+  .statItem:nth-child(odd)::before { display: none; }
 }

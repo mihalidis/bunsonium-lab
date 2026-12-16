@@ -5,10 +5,17 @@ import AppFooter from '@/components/AppFooter'
 import MoleculeBackground from '@/components/MoleculeBackground'
 import { projects } from '@/lib/projects'
 import styles from './page.module.css'
+import { sharedOpenGraph } from '@/lib/metadata'
 
 export const metadata: Metadata = {
   title: 'Bunsonium Lab — Scratch Your Own Itch',
   description: 'Projects born from real problems. AI-assisted, built fast.',
+  openGraph: {
+    ...sharedOpenGraph,
+    title: 'Bunsonium Lab — Scratch Your Own Itch',
+    description: 'Projects born from real problems. AI-assisted, built fast.',
+    type: 'website',
+  },
 }
 
 export default function HomePage() {

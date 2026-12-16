@@ -135,29 +135,6 @@
   margin-bottom: 52px;
 }
 
-.btnPrimary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: linear-gradient(135deg, var(--red), var(--red-dim));
-  color: var(--white);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 15px 28px;
-  border-radius: 12px;
-  box-shadow: 0 8px 28px rgba(192,57,43,0.4);
-  transition: transform 0.2s, box-shadow 0.2s;
-  cursor: pointer;
-  border: none;
-}
-
-.btnPrimary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 36px rgba(192,57,43,0.55);
-}
-
 .btnSecondary {
   display: inline-flex;
   align-items: center;
@@ -205,6 +182,10 @@
 
 .browserUrl {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   background: rgba(255,255,255,0.05);
   border-radius: 6px;
   padding: 5px 12px;
@@ -265,117 +246,6 @@
   .screenshotFrame {
     height: clamp(240px, 62vw, 360px);
   }
-}
-
-/* ── Popup simulation ─────────────────────────── */
-.popupSim {
-  background: white;
-  border-radius: 12px;
-  overflow: hidden;
-  max-width: 340px;
-  margin: 0 auto;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-}
-
-.popupHeader {
-  background: linear-gradient(135deg, var(--red), var(--red-dim));
-  padding: 16px 18px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.popupHeaderIcon {
-  width: 44px; height: 44px;
-  background: rgba(255,255,255,0.15);
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.popupHeaderTitle {
-  font-size: 14px;
-  font-weight: 700;
-  color: white;
-}
-
-.popupHeaderSub {
-  font-size: 11px;
-  color: rgba(255,255,255,0.65);
-  margin-top: 2px;
-}
-
-.popupBody { padding: 18px; }
-
-.popupFieldLabel {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--red);
-  margin-bottom: 8px;
-}
-
-.popupBarcode {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--red);
-  background: #fdf2f2;
-  border-radius: 8px;
-  padding: 10px 14px;
-  margin-bottom: 12px;
-  border: 1px solid rgba(192,57,43,0.15);
-  letter-spacing: 0.04em;
-}
-
-.popupBtn {
-  width: 100%;
-  background: linear-gradient(135deg, var(--red), var(--red-dim));
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 11px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 12px;
-  font-family: var(--font-syne), sans-serif;
-}
-
-.popupResult {
-  background: #f0fdf4;
-  border: 1px solid rgba(34,197,94,0.3);
-  border-radius: 8px;
-  padding: 10px 14px;
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 18px;
-}
-
-.resultTitle {
-  font-size: 12px;
-  font-weight: 700;
-  color: #166534;
-}
-
-.resultSub {
-  font-size: 11px;
-  color: #15803d;
-  margin-top: 2px;
-}
-
-.popupFooter {
-  text-align: center;
-  padding: 8px;
-  font-size: 10px;
-  color: rgba(0,0,0,0.25);
-  border-top: 1px solid rgba(0,0,0,0.06);
 }
 
 /* ── Stats bar ────────────────────────────────── */
@@ -683,7 +553,7 @@ details[open] .faqIcon { transform: rotate(45deg); color: var(--red-bright); }
 @media (max-width: 768px) {
   .hero { padding: 120px 24px 80px; }
   .heroActions { flex-direction: column; width: 100%; }
-  .btnPrimary, .btnSecondary { justify-content: center; }
+  .btnSecondary { justify-content: center; }
   .statsBar { padding: 20px 24px; }
   .statItem { padding: 0 12px; }
   .statNum { font-size: 28px; }
@@ -694,4 +564,11 @@ details[open] .faqIcon { transform: rotate(45deg); color: var(--red-bright); }
   .stepCard:first-child { border-radius: 20px 20px 0 0; }
   .stepCard:last-child  { border-radius: 0 0 20px 20px; }
   .featuresGrid { grid-template-columns: 1fr; }
+}
+
+/* ── Narrow phones ────────────────────────────── */
+@media (max-width: 480px) {
+  .statsBar { flex-wrap: wrap; row-gap: 22px; padding-left: 16px; padding-right: 16px; }
+  .statItem { flex: 0 0 50%; max-width: none; padding: 0 8px; }
+  .statItem:nth-child(odd)::before { display: none; }
 }

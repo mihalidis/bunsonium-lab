@@ -4,12 +4,14 @@ import Link from 'next/link'
 import AppNav from '@/components/AppNav'
 import AppFooter from '@/components/AppFooter'
 import styles from './page.module.css'
+import { sharedOpenGraph } from '@/lib/metadata'
 
 export const metadata: Metadata = {
   title: 'InventQRy — QR-Powered Home Inventory App',
   description:
     'Organize every shelf and closet in your home with QR codes. Scan to find, add, or remove items instantly.',
   openGraph: {
+    ...sharedOpenGraph,
     title: 'InventQRy',
     description: 'Your home, organized. One scan at a time.',
     type: 'website',
@@ -21,7 +23,7 @@ export default function InventQRyPage() {
     <>
       <AppNav />
 
-      <div className={styles.page}>
+      <main className={styles.page}>
 
         {/* ── Hero ───────────────────────────── */}
         <section className={styles.hero}>
@@ -65,7 +67,7 @@ export default function InventQRyPage() {
                 width={320}
                 height={650}
                 className={styles.phoneImg}
-                priority
+                preload
               />
               <div className={styles.phoneGlow} />
             </div>
@@ -156,7 +158,7 @@ export default function InventQRyPage() {
           </div>
         </section>
 
-      </div>
+      </main>
 
       <AppFooter />
     </>

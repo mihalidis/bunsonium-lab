@@ -30,8 +30,7 @@
   isolation: isolate;
 }
 
-.page code,
-.inlineCode {
+.page code {
   font-family: var(--font-jetbrains), ui-monospace, monospace;
   font-size: 0.9em;
 }
@@ -443,7 +442,7 @@
   justify-content: space-between;
   gap: 1.25em;
 }
-.appHead h4 {
+.appHead .appHeadTitle {
   font-size: 2em;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -741,6 +740,7 @@
 }
 
 .flowStep {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -812,12 +812,13 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--soft);
+  color: #64748b;
   flex-shrink: 0;
   width: 40px;
 }
 .targetRowNext .targetWhen { color: var(--indigo-500); }
 .targetUrl {
+  min-width: 0;
   font-family: var(--font-jetbrains), monospace;
   font-size: 12px;
   color: var(--ink);
@@ -1084,7 +1085,7 @@
   backdrop-filter: blur(8px);
 }
 .privacyCheck { font-size: 26px; margin-bottom: 14px; }
-.privacyCard h4 {
+.privacyCard h3 {
   font-size: 17px;
   font-weight: 700;
   color: #ffffff;
@@ -1115,6 +1116,8 @@
   gap: 56px;
   align-items: center;
 }
+/* let the terminal scroll inside its column instead of widening the page */
+.setupInner > * { min-width: 0; }
 .setupTitle {
   font-size: clamp(28px, 3.2vw, 40px);
   font-weight: 800;
@@ -1186,7 +1189,7 @@
   margin-left: 10px;
   font-family: var(--font-jetbrains), monospace;
   font-size: 11.5px;
-  color: #64748b;
+  color: #94a3b8;
 }
 .terminalBody {
   padding: 22px 20px 26px;
@@ -1198,7 +1201,7 @@
 .termLine { display: block; white-space: nowrap; }
 .termPrompt { color: #6366f1; margin-right: 10px; font-weight: 600; }
 .termCmd { color: #e2e8f0; }
-.termNote { color: #475569; margin-left: 14px; }
+.termNote { color: #94a3b8; margin-left: 14px; }
 
 /* ── Spec strip ─────────────────────────────── */
 .specStrip {
@@ -1330,7 +1333,7 @@
   .showcaseRow.reverse .showcaseVisual { order: 2; }
   .setupInner { grid-template-columns: 1fr; gap: 40px; }
   .featureGrid { grid-template-columns: repeat(2, 1fr); }
-  .flow { grid-template-columns: 1fr; gap: 22px; }
+  .flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .flowArrow { transform: rotate(90deg); margin-top: 0; padding: 0; justify-self: center; }
   .flowCard { min-height: auto; }
 }

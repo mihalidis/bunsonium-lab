@@ -9,12 +9,23 @@
   --font-syne: '';
   --bg: #160a24;
   --white: #f0eef5;
-  --muted: rgba(225, 220, 240, 0.50);
+  --muted: rgba(225, 220, 240, 0.58);
   --border: rgba(200, 190, 230, 0.10);
   --orange: #f4a261;
 }
 
 html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 body {
   background: var(--bg);
