@@ -22,20 +22,25 @@ Yazmaya başlamadan önce, türü en yakın olan mevcut sayfayı oku ve iskeleti
 
 Hepsinde ortak olanlar:
 - Sayfa server component'tir; `'use client'` yalnızca gerçekten etkileşim gerekiyorsa ve tercihen ayrı bir bileşende.
-- `export const metadata: Metadata` — `title` ("Proje — kısa slogan"), `description` ve `openGraph` dolu olmalı.
-- Yapı: `<AppNav />` → `<div className={styles.page}>` → hero (içinde `← All Projects` geri bağlantısı, rozet, `h1`, alt metin, CTA'lar) → bölümler → `<AppFooter />`.
+- `export const metadata: Metadata` — `title` ("Proje — kısa slogan"), `description` ve `openGraph` dolu olmalı. `openGraph` içine `...sharedOpenGraph` (`@/lib/metadata`) yay; yoksa sayfa ortak sosyal görseli kaybeder.
+- Yapı: `<AppNav />` → `<main className={styles.page}>` → hero (içinde `← All Projects` geri bağlantısı, rozet, `h1`, alt metin, CTA'lar) → bölümler → `<AppFooter />`.
 - İçe aktarmalar `@/` takma adıyla (`@/components/AppNav`).
 - Dış bağlantılarda `target="_blank" rel="noopener noreferrer"`.
-- Süs amaçlı öğelerde `aria-hidden="true"`.
+- Süs amaçlı öğelerde `aria-hidden="true"`. Uygulama taklitleri (mockup) etkileşimsizdir: içinde `button` veya başlık etiketi kullanma, kapsayıcıya `role="img"` + `aria-label` ya da `aria-hidden` ver.
+- Hero'su açık zeminli sayfalarda `<AppNav theme="light" />` kullan; yoksa nav kaydırılana kadar okunmaz.
+- Türkçe sayfalarda `<main lang="tr">`.
+- Başlık sırası atlanmaz (`h2` altında `h3`). Ekranın üst kısmındaki görselde `preload` (eski `priority` değil); `width`/`height` dosyanın gerçek pikselleri, yanında `sizes`.
 
 ## Stil kuralları
 
 - Yalnızca CSS Modules. Tailwind, UI kütüphanesi, CSS-in-JS veya yeni bağımlılık ekleme.
 - Projenin renk paleti `.page` üzerinde CSS değişkeni olarak tanımlanır; ana renk `projects.ts` içindeki `accent` ile aynıdır. Global değişkenler (`--bg`, `--white`, `--muted`, `--border`, `--orange`) `src/app/globals.css` içinde hazırdır.
 - Her proje kendi karakterini taşır (GhostyRaffle pixel-art, DeckForge dövme/kor, Happy Little Ipsum Bob Ross). Mevcut bir sayfanın stilini kopyalayıp renk değiştirme; projenin konusundan bir görsel dil çıkar.
-- Fontlar: Bebas Neue ve Syne (ayrıca Pacifico, Lora) `layout.tsx` içinde yüklü. Projeye özel font gerekiyorsa `next/font/google` ile sayfa dosyasında yükle ve değişkeni `.page` sarmalayıcısına ver (bkz. `deckforge/page.tsx`).
+- Fontlar: yalnızca Bebas Neue ve Syne `layout.tsx` içinde yüklü. Projeye özel font gerekiyorsa `next/font/google` ile sayfa dosyasında yükle ve değişkeni `.page` sarmalayıcısına ver (bkz. `deckforge/page.tsx`).
 - Mobil kırılım `@media (max-width: 768px)`; gerekirse 1024px ve 520px. Hero'daki `140px 60px 100px` iç boşluğu mobilde daraltılmalı.
-- Animasyon ekliyorsan `@media (prefers-reduced-motion: reduce)` ile kapat.
+- Metin kontrastı en az 4.5:1 olmalı; degrade düğmelerde degradenin açık ucunu da hesaba kat.
+- `globals.css` içindeki genel `prefers-reduced-motion` kuralı CSS animasyonlarını durdurur; JS ile sürülen animasyon ekliyorsan aynı koşulu kendin denetle.
+- 320 px genişlikte yatay taşma olmamalı: ızgara sütunlarında `minmax(0, 1fr)`, esnek çocuklarda `min-width: 0`.
 
 ## Dil
 
