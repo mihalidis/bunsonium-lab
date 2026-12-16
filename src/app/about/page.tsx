@@ -21,7 +21,7 @@ export default function AboutPage() {
           <div className={styles.label}>Who am I?</div>
 
           <h1 className={styles.title}>
-            I'm Pınar.
+            I&apos;m Pınar.
           </h1>
 
           <div className={styles.body}>
@@ -34,7 +34,7 @@ export default function AboutPage() {
             <p>
               AI is part of the process now. Not for writing code, but for
               <em> thinking faster</em>. Testing ideas, prototyping solutions,
-              getting unstuck. It's a thinking tool, not a replacement.
+              getting unstuck. It&apos;s a thinking tool, not a replacement.
             </p>
 
             <p>
@@ -46,7 +46,7 @@ export default function AboutPage() {
             <div className={styles.divider} />
 
             <p className={styles.muted}>
-              Some tools started as "I wonder if this works" — and ended up
+              Some tools started as &ldquo;I wonder if this works&rdquo; — and ended up
               actually working. Some were built to fix a specific frustration.
               All of it lives here.
             </p>

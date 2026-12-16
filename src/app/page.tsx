@@ -30,7 +30,7 @@ export default function HomePage() {
               <span className={styles.gradientText}>Your Own Itch.</span>
             </h1>
             <p className={styles.hubSub}>
-              A real problem, some AI, a weekend. That's usually enough.
+              A real problem, some AI, a weekend. That&apos;s usually enough.
             </p>
           </div>
         </div>

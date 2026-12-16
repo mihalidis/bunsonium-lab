@@ -94,7 +94,7 @@ export default function InventQRyPage() {
             SCAN.<br /><span className={styles.blue}>FIND.</span> DONE.
           </h2>
           <p className={styles.sectionDesc}>
-            No more opening every drawer or asking "where did I put that?" A QR code on every shelf, an answer in every scan.
+            No more opening every drawer or asking &ldquo;where did I put that?&rdquo; A QR code on every shelf, an answer in every scan.
           </p>
 
           <div className={styles.stepsGrid}>
