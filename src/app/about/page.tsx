@@ -3,17 +3,20 @@ import AppNav from '@/components/AppNav'
 import AppFooter from '@/components/AppFooter'
 import MoleculeBackground from '@/components/MoleculeBackground'
 import styles from './page.module.css'
-import { sharedOpenGraph } from '@/lib/metadata'
+import { socialPreview } from '@/lib/metadata'
+
+const preview = socialPreview('about.jpg', `The about page on Bunsonium Lab, headed "I'm Pınar."`)
 
 export const metadata: Metadata = {
   title: 'Who am I? — Bunsonium Lab',
   description: 'About Pınar. Frontend developer, self-taught, project builder.',
   openGraph: {
-    ...sharedOpenGraph,
+    ...preview.openGraph,
     title: 'Who am I? — Bunsonium Lab',
     description: 'About Pınar. Frontend developer, self-taught, project builder.',
     type: 'profile',
   },
+  twitter: preview.twitter,
 }
 
 export default function AboutPage() {

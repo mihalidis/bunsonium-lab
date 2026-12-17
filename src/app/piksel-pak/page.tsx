@@ -3,18 +3,21 @@ import Link from 'next/link'
 import AppNav from '@/components/AppNav'
 import AppFooter from '@/components/AppFooter'
 import styles from './page.module.css'
-import { sharedOpenGraph } from '@/lib/metadata'
+import { socialPreview } from '@/lib/metadata'
+
+const preview = socialPreview('piksel-pak.jpg', 'Piksel Pak landing page: a retro cleaning adventure')
 
 export const metadata: Metadata = {
   title: 'Piksel Pak — Retro Temizlik Macerası',
   description:
     'Turn home chores into epic 16-bit quests. Daily routines, weekly missions, and monthly boss fights — guided by a pixel turtle.',
   openGraph: {
-    ...sharedOpenGraph,
+    ...preview.openGraph,
     title: 'Piksel Pak',
     description: 'Cleaning is boring. Questing is not.',
     type: 'website',
   },
+  twitter: preview.twitter,
 }
 
 export default function PikselPakPage() {

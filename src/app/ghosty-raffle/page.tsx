@@ -5,7 +5,7 @@ import { Lora } from 'next/font/google'
 import AppNav from '@/components/AppNav'
 import AppFooter from '@/components/AppFooter'
 import styles from './page.module.css'
-import { sharedOpenGraph } from '@/lib/metadata'
+import { socialPreview } from '@/lib/metadata'
 
 const lora = Lora({
   subsets: ['latin'],
@@ -14,16 +14,19 @@ const lora = Lora({
   display: 'swap',
 })
 
+const preview = socialPreview('ghosty-raffle.jpg', 'GhostyRaffle landing page: a secret gift exchange app')
+
 export const metadata: Metadata = {
   title: 'GhostyRaffle — Private Secret Gift Exchange',
   description:
     'A pixel-art secret gift exchange app where no one — not even the host — can see who got matched with whom.',
   openGraph: {
-    ...sharedOpenGraph,
+    ...preview.openGraph,
     title: 'GhostyRaffle',
     description: 'Secret gift exchange. Zero data stored. Full pixel-art vibes.',
     type: 'website',
   },
+  twitter: preview.twitter,
 }
 
 export default function GhostyRafflePage() {

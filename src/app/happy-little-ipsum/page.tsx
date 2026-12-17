@@ -4,7 +4,7 @@ import { Pacifico, Lora } from 'next/font/google'
 import AppNav from '@/components/AppNav'
 import AppFooter from '@/components/AppFooter'
 import styles from './page.module.css'
-import { sharedOpenGraph } from '@/lib/metadata'
+import { socialPreview } from '@/lib/metadata'
 
 const pacifico = Pacifico({
   weight: '400',
@@ -20,16 +20,19 @@ const lora = Lora({
   display: 'swap',
 })
 
+const preview = socialPreview('happy-little-ipsum.jpg', 'Happy Little Ipsum landing page: a Bob Ross-inspired placeholder text generator')
+
 export const metadata: Metadata = {
   title: 'Happy Little Ipsum — Bob Ross-Inspired Lorem Ipsum Generator',
   description:
     'Generate placeholder text with Bob Ross quotes. Two modes: Paragraphs and Quotes. One-click copy.',
   openGraph: {
-    ...sharedOpenGraph,
+    ...preview.openGraph,
     title: 'Happy Little Ipsum',
     description: 'Boring placeholder text? Not in my happy little world.',
     type: 'website',
   },
+  twitter: preview.twitter,
 }
 
 export default function HappyLittleIpsumPage() {

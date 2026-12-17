@@ -4,18 +4,21 @@ import Link from 'next/link'
 import AppNav from '@/components/AppNav'
 import AppFooter from '@/components/AppFooter'
 import styles from './page.module.css'
-import { sharedOpenGraph } from '@/lib/metadata'
+import { socialPreview } from '@/lib/metadata'
+
+const preview = socialPreview('inventqry.jpg', 'InventQRy landing page: "Your home, organized. One scan at a time."')
 
 export const metadata: Metadata = {
   title: 'InventQRy — QR-Powered Home Inventory App',
   description:
     'Organize every shelf and closet in your home with QR codes. Scan to find, add, or remove items instantly.',
   openGraph: {
-    ...sharedOpenGraph,
+    ...preview.openGraph,
     title: 'InventQRy',
     description: 'Your home, organized. One scan at a time.',
     type: 'website',
   },
+  twitter: preview.twitter,
 }
 
 export default function InventQRyPage() {

@@ -5,7 +5,7 @@ import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google'
 import AppNav from '@/components/AppNav'
 import AppFooter from '@/components/AppFooter'
 import styles from './page.module.css'
-import { sharedOpenGraph } from '@/lib/metadata'
+import { socialPreview } from '@/lib/metadata'
 
 const CONTACT_URL = 'https://www.linkedin.com/in/pinarsuvacoglu/'
 
@@ -23,17 +23,20 @@ const jetbrains = JetBrains_Mono({
   display: 'swap',
 })
 
+const preview = socialPreview('dynamiqr.jpg', 'DynamiQR tanıtım sayfası: "QR kodun sabit. Hedefi senin kontrolünde." başlığı ve yönetim paneli')
+
 export const metadata: Metadata = {
   title: 'DynamiQR — Dinamik QR Kod Yönetimi',
   description:
     'Kendi sunucunuzda çalışan dinamik QR kod yönetim sistemi. Basılan QR asla değişmez — sadece yönlendirdiği hedef URL değişir. Scan tracking, analytics, çok kullanıcılı panel.',
   openGraph: {
-    ...sharedOpenGraph,
+    ...preview.openGraph,
     title: 'DynamiQR — QR kodun sabit, hedefi senin kontrolünde.',
     description:
       'Self-hosted dinamik QR yönetimi: yönlendirme, tarama takibi ve analytics. Türkçe arayüz, dark mode.',
     type: 'website',
   },
+  twitter: preview.twitter,
 }
 
 export default function DynamiQrPage() {

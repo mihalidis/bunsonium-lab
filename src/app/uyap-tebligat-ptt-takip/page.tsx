@@ -5,21 +5,24 @@ import AppNav from '@/components/AppNav'
 import AppFooter from '@/components/AppFooter'
 import ChromeButton from '@/components/ChromeButton'
 import styles from './page.module.css'
-import { sharedOpenGraph } from '@/lib/metadata'
+import { socialPreview } from '@/lib/metadata'
 
 const CHROME_WEB_STORE_URL =
   'https://chromewebstore.google.com/detail/uyap-tebligat-ptt-takip/fonpafengkihaalljejgnpghgjbdlfpo'
+
+const preview = socialPreview('uyap-tebligat-ptt-takip.jpg', 'UYAP Tebligat PTT Takip tanıtım sayfası: ücretsiz Chrome uzantısı')
 
 export const metadata: Metadata = {
   title: 'UYAP Tebligat PTT Takip — Ücretsiz Chrome Uzantısı',
   description:
     'UYAP üzerindeki PTT tebligat barkodlarını otomatik okuyup sorgulayan ücretsiz Chrome uzantısı.',
   openGraph: {
-    ...sharedOpenGraph,
+    ...preview.openGraph,
     title: 'UYAP Tebligat PTT Takip',
     description: 'Otomatik barkod okuma, anında PTT sorgulama.',
     type: 'website',
   },
+  twitter: preview.twitter,
 }
 
 export default function UyapPage() {

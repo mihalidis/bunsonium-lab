@@ -6,17 +6,20 @@ import ProjectStrip from '@/components/ProjectStrip'
 import RecapBanner from '@/components/RecapBanner'
 import { projects } from '@/lib/projects'
 import styles from './page.module.css'
-import { sharedOpenGraph } from '@/lib/metadata'
+import { socialPreview } from '@/lib/metadata'
+
+const preview = socialPreview('home.jpg', 'Bunsonium Lab home page: the "Scratch Your Own Itch." headline above a strip of project cards')
 
 export const metadata: Metadata = {
   title: 'Bunsonium Lab — Scratch Your Own Itch',
   description: 'Projects born from real problems. AI-assisted, built fast.',
   openGraph: {
-    ...sharedOpenGraph,
+    ...preview.openGraph,
     title: 'Bunsonium Lab — Scratch Your Own Itch',
     description: 'Projects born from real problems. AI-assisted, built fast.',
     type: 'website',
   },
+  twitter: preview.twitter,
 }
 
 export default function HomePage() {

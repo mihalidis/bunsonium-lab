@@ -5,7 +5,7 @@ import { Spectral, Manrope, JetBrains_Mono } from 'next/font/google'
 import AppNav from '@/components/AppNav'
 import AppFooter from '@/components/AppFooter'
 import styles from './page.module.css'
-import { sharedOpenGraph } from '@/lib/metadata'
+import { socialPreview } from '@/lib/metadata'
 
 const APP_URL = 'https://deck-forge-eosin.vercel.app'
 
@@ -31,17 +31,20 @@ const jetbrains = JetBrains_Mono({
   display: 'swap',
 })
 
+const preview = socialPreview('deckforge.jpg', 'DeckForge landing page: "Describe the deck. We forge it."')
+
 export const metadata: Metadata = {
   title: 'DeckForge — AI Deck Builder for Hearthstone',
   description:
     'Describe the deck you want to play and get a legal 30-card Standard deck with a code that pastes straight into Hearthstone. Live card data, deterministic validation, no database.',
   openGraph: {
-    ...sharedOpenGraph,
+    ...preview.openGraph,
     title: 'DeckForge — Describe the deck. We forge it.',
     description:
       'AI deck builder for Hearthstone. Legal 30-card Standard decks, one-click deck codes, explained card choices.',
     type: 'website',
   },
+  twitter: preview.twitter,
 }
 
 export default function DeckForgePage() {

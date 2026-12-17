@@ -5,7 +5,7 @@ import { Nunito, DM_Mono } from 'next/font/google'
 import AppNav from '@/components/AppNav'
 import AppFooter from '@/components/AppFooter'
 import styles from './page.module.css'
-import { sharedOpenGraph } from '@/lib/metadata'
+import { socialPreview } from '@/lib/metadata'
 
 const nunito = Nunito({
   subsets: ['latin'],
@@ -24,17 +24,20 @@ const dmMono = DM_Mono({
 const CHROME_WEB_STORE_URL = 'https://chromewebstore.google.com/detail/pixeltape-%E2%80%94-%C3%B6l%C3%A7-renk-se%C3%A7/fpcibdfbiahjjkoohceoddpimebjfcmb'
 const GITHUB_URL = 'https://github.com/mihalidis/PixelTape'
 
+const preview = socialPreview('pixel-tape.jpg', 'PixelTape landing page: "Measure. Pick. Debug. Instantly." next to the extension popup')
+
 export const metadata: Metadata = {
   title: 'PixelTape — Measure & Pick Colors on Any Webpage',
   description:
     'A minimal Chrome extension for frontend developers and QA testers. Ruler, color picker, and full-page outline mode — all one click away.',
   openGraph: {
-    ...sharedOpenGraph,
+    ...preview.openGraph,
     title: 'PixelTape — Measure. Pick. Debug. Instantly.',
     description:
       'Ruler, color picker, and outline mode for any webpage. Free Chrome extension.',
     type: 'website',
   },
+  twitter: preview.twitter,
 }
 
 export default function PixelTapePage() {
