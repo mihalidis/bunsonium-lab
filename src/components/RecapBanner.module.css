@@ -1,0 +1,46 @@
+/* Sits in the gap between the nav logo and the nav links; above the nav (z-index 900) so it stays clickable. */
+.banner {
+  position: absolute;
+  top: 19px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 901;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 12px;
+  background: #1d2b53;
+  border: 2px solid #fff1e8;
+  font-family: var(--font-press), monospace;
+  font-size: 9px;
+  line-height: 1;
+  white-space: nowrap;
+  color: #ffec27;
+  transition: background 0.15s;
+}
+
+.banner:hover { background: #7e2553; }
+
+.banner:focus-visible {
+  outline: 2px solid #ffec27;
+  outline-offset: 3px;
+}
+
+.sprite { width: 16px; height: 16px; }
+
+.arrow {
+  color: #fff1e8;
+  animation: blink 1s steps(2) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0.35; } }
+
+/* No room between logo and links any more: drop just under the nav. */
+@media (max-width: 1024px) {
+  .banner { top: 66px; }
+}
+
+@media (max-width: 600px) {
+  .banner { top: 58px; }
+}

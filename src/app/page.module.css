@@ -87,6 +87,11 @@
 
 
 /* ── Responsive ────────────────────────────────── */
+/* Below this width the recap banner drops under the nav and needs the room. */
+@media (max-width: 1024px) {
+  .hubHeader { padding-top: 116px; }
+}
+
 @media (max-width: 768px) {
   .hubHeader { padding: 104px 24px 32px; }
   .projectsSection { padding: 0 0 56px; }

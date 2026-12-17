@@ -3,6 +3,7 @@ import AppNav from '@/components/AppNav'
 import AppFooter from '@/components/AppFooter'
 import MoleculeBackground from '@/components/MoleculeBackground'
 import ProjectStrip from '@/components/ProjectStrip'
+import RecapBanner from '@/components/RecapBanner'
 import { projects } from '@/lib/projects'
 import styles from './page.module.css'
 import { sharedOpenGraph } from '@/lib/metadata'
@@ -23,6 +24,7 @@ export default function HomePage() {
     <div className={styles.shell}>
       <MoleculeBackground />
       <AppNav />
+      <RecapBanner />
 
       <main className={styles.main}>
         {/* ── Hub Header ───────────────────────── */}

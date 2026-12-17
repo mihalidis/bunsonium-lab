@@ -1,0 +1,459 @@
+/* A softened PICO-8 palette, hard edges, no rounded corners. Every level sits in a pixel-art scene. */
+
+.page {
+  color-scheme: dark;
+  /* PICO-8 names, softer values. */
+  --k: #1b1a36; --nv: #2b2a5a; --pu: #6a4a92; --gr: #4c8a6c;
+  --br: #a65c40; --dg: #4d4870; --lg: #cfcbe6; --wh: #fff1e8;
+  --rd: #f0607c; --or: #ffb05c; --ye: #ffd866; --lm: #7ed99a;
+  --bl: #9cc8ff; --la: #a092c8; --pk: #ff9ec2; --pe: #ffe3c4;
+  --press: var(--font-press), monospace;
+
+  /* The deck scrolls inside this box; the window itself never does. */
+  height: 100svh;
+  overflow: hidden;
+  position: relative;
+  background: var(--nv);
+  color: var(--wh);
+  font: 17px/1.5 var(--font-pixelify), system-ui, sans-serif;
+}
+
+.page * { min-width: 0; }
+
+.page h1, .page h2, .page h3, .px {
+  font-family: var(--press);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.page h2 {
+  font-size: clamp(18px, 3.4vw, 30px);
+  color: var(--ye);
+  text-shadow: 3px 3px 0 var(--pu);
+}
+
+.page p { margin: 0.4em 0; max-width: 62ch; }
+.page b { color: var(--or); font-weight: 600; }
+.page svg { image-rendering: pixelated; }
+
+.box {
+  background: var(--k);
+  border: 4px solid var(--wh);
+  box-shadow: inset 0 0 0 4px var(--dg), 6px 6px 0 var(--k);
+  padding: 18px 20px;
+}
+
+/* ── HUD and level buttons ─────────────────────── */
+.hud {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 5;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--k);
+  border-bottom: 4px solid var(--dg);
+  font-size: 10px;
+}
+
+.hud .xp { flex: 1; height: 14px; background: var(--dg); border: 2px solid var(--wh); max-width: 340px; }
+.hud .xp i { display: block; height: 100%; background: var(--lm); transition: width 0.4s steps(8); }
+
+.hud button, .back {
+  font-family: var(--press);
+  font-size: 10px;
+  color: var(--wh);
+  background: var(--pu);
+  border: 2px solid var(--wh);
+  padding: 8px 10px;
+  min-height: 36px;
+  cursor: pointer;
+}
+
+.back { display: inline-flex; align-items: center; background: var(--k); white-space: nowrap; }
+
+.hud button:focus-visible, .back:focus-visible, .nav button:focus-visible {
+  outline: 3px solid var(--ye);
+  outline-offset: 2px;
+}
+
+.lvl { font-family: var(--press); color: var(--ye); white-space: nowrap; }
+
+.nav { position: absolute; right: 14px; bottom: 14px; z-index: 5; display: flex; flex-direction: column; gap: 8px; }
+
+.nav button {
+  width: 48px;
+  height: 48px;
+  font-family: var(--press);
+  font-size: 14px;
+  color: var(--k);
+  background: var(--ye);
+  border: 3px solid var(--k);
+  box-shadow: 3px 3px 0 var(--k);
+  cursor: pointer;
+}
+
+.nav button:active { transform: translate(3px, 3px); box-shadow: none; }
+
+/* ── Deck and shared pieces ────────────────────── */
+.deck { height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+/* Until PRESS START the title screen is the only level. */
+.deck.locked { overflow-y: hidden; }
+
+.deck section {
+  min-height: 100%;
+  scroll-snap-align: start;
+  padding: 84px max(16px, calc(50% - 600px)) 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Content sits above the scene behind it. */
+.deck section > * { position: relative; z-index: 1; }
+.deck section > p { text-shadow: 2px 2px 0 var(--k); }
+
+.tag { font-family: var(--press); font-size: 10px; color: var(--bl); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 14px; }
+
+.stat { font-size: 15px; color: var(--lg); }
+.stat .n { font-family: var(--press); font-size: clamp(20px, 3.6vw, 34px); color: var(--ye); display: block; margin-bottom: 8px; }
+
+.bars { display: grid; gap: 6px; }
+.row { display: grid; grid-template-columns: 7em minmax(0, 1fr) 4em; gap: 10px; align-items: center; font-size: 15px; }
+.track { height: 16px; background: var(--dg); }
+.track i { display: block; height: 100%; background: var(--c, var(--lm)); }
+.rowValue { font-family: var(--press); font-size: 10px; text-align: right; }
+
+.split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; }
+
+/* One column per month: value on top, bar, month name below. */
+.monthBars { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; align-items: end; height: 150px; }
+.monthBars div { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; font-family: var(--press); font-size: 7px; gap: 4px; }
+.monthBars i { display: block; }
+.jiraBars i { background: var(--ye); }
+.prBars i { background: var(--bl); }
+.claudeBars { height: 160px; }
+.claudeBars i { background: var(--or); }
+
+@keyframes blink { 50% { opacity: 0.35; } }
+@keyframes bob { 50% { transform: translateY(-6px); } }
+
+/* ── Başlangıç ─────────────────────────────────── */
+/* A dusk scene in softer colours than the PICO-8 levels: banded sky, sun, hills, a road. */
+.deck .s0 {
+  --ground: clamp(110px, 20vh, 180px);
+  --u: clamp(5px, 0.9vw, 9px); /* one sprite pixel */
+  --ink: #272450;
+  padding: 84px 0 0;
+  gap: 0;
+  justify-content: flex-start;
+  align-items: stretch;
+  text-align: center;
+  overflow: hidden;
+  background: #4c8a6c;
+}
+
+.scenery {
+  --strip: 26px;
+  --cloud: 0.7;
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 var(--ground, 0px) 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--sky);
+}
+
+.deck section > .scenery { position: absolute; z-index: 0; }
+.noRoad { --strip: 0px; }
+
+/* One theme per level: a banded sky from top to horizon, then the two hill colours. */
+.dusk {
+  --sky: linear-gradient(
+    #272450 0 22%, #322d66 22% 38%, #45377c 38% 52%, #63468e 52% 64%, #8a5a9a 64% 74%,
+    #b8749f 74% 82%, #e0939f 82% 89%, #f4b3a0 89% 95%, #fbd3a8 95%
+  );
+  --far: #7a5c9e; --near: #4a3f7c;
+}
+
+.night {
+  --sky: linear-gradient(#1c1a40 0 26%, #221f4d 26% 44%, #2a2660 44% 58%, #352e73 58% 70%, #433884 70% 80%, #554594 80% 90%, #6a55a2 90%);
+  --far: #3f3678; --near: #2a2558; --cloud: 0.35;
+}
+
+.sea {
+  --sky: linear-gradient(#152a47 0 26%, #1a3556 26% 44%, #204466 44% 58%, #285677 58% 70%, #356b88 70% 80%, #4c8598 80% 90%, #6fa5a6 90%);
+  --far: #3f7a72; --near: #2c5a5c; --cloud: 0.4;
+}
+
+.volcano {
+  --sky: linear-gradient(#1f1230 0 26%, #2b1740 26% 44%, #3d1c4e 44% 58%, #57235a 58% 70%, #7a2e62 70% 80%, #a8445f 80% 90%, #d9694f 90%);
+  --far: #6a2a55; --near: #2a1433; --cloud: 0.3;
+}
+
+.cycle {
+  --sky: linear-gradient(#1c1a40 0 26%, #2b2660 26% 44%, #453377 44% 58%, #6a4488 58% 70%, #9a5a8c 70% 80%, #d07a80 80% 90%, #f4a878 90%);
+  --far: #5a3f80; --near: #3a2c66; --cloud: 0.4;
+}
+
+.forest {
+  --sky: linear-gradient(#13243a 0 26%, #173045 26% 44%, #1c3f50 44% 58%, #235058 58% 70%, #2d6360 70% 80%, #3f7a68 80% 90%, #5a9472 90%);
+  --far: #2a5a58; --near: #17383f; --cloud: 0.3;
+}
+
+.meadow {
+  --sky: linear-gradient(#1f3558 0 26%, #254568 26% 44%, #2d5877 44% 58%, #386c82 58% 70%, #4a8288 70% 80%, #659a8c 80% 90%, #8db592 90%);
+  --far: #4a8a72; --near: #2f6a5c; --cloud: 0.4;
+}
+
+.bonus {
+  --sky: linear-gradient(#2a2258 0 26%, #3a2a6c 26% 44%, #523480 44% 58%, #70408f 58% 70%, #95509a 70% 80%, #bf689e 80% 90%, #e58aa0 90%);
+  --far: #6a4a92; --near: #3f3272; --cloud: 0.45;
+}
+
+.space {
+  --sky: linear-gradient(#121128 0 26%, #171532 26% 44%, #1c1a3e 44% 58%, #22204a 58% 70%, #292658 70% 80%, #322e68 80% 90%, #3d387a 90%);
+  --far: #2a2760; --near: #1a1840; --cloud: 0.3;
+}
+
+.party {
+  --sky: linear-gradient(#3a2248 0 26%, #532b55 26% 44%, #703560 44% 58%, #92436a 58% 70%, #b45a6c 70% 80%, #d87c68 80% 90%, #f4a56e 90%);
+  --far: #7a3d66; --near: #4a2850; --cloud: 0.45;
+}
+
+.fog {
+  --sky: linear-gradient(#232c55 0 26%, #2c3868 26% 44%, #38487c 44% 58%, #485c90 58% 70%, #5f76a4 70% 80%, #7e94b8 80% 90%, #a4b6cc 90%);
+  --far: #5a70a0; --near: #3a4a7c; --cloud: 0.5;
+}
+
+@keyframes twinkle { 50% { opacity: 0.25; } }
+@keyframes drift { to { transform: translateX(6vw); } }
+@keyframes ride { from { transform: translateX(-20vw); } to { transform: translateX(110vw); } }
+
+/* Each star is one square shadow of a 3px box, so they stay crisp. */
+.stars, .stars::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 3px;
+  animation: twinkle 3s steps(2) infinite;
+}
+
+.stars {
+  box-shadow:
+    8vw 14vh #fff1e8, 21vw 26vh #fff1e8, 33vw 11vh #ffe9b8, 47vw 19vh #fff1e8,
+    58vw 9vh #cfd8ff, 71vw 23vh #fff1e8, 84vw 13vh #ffe9b8, 93vw 30vh #fff1e8;
+}
+
+.stars::after {
+  content: '';
+  animation-delay: -1.5s;
+  box-shadow:
+    14vw 34vh #cfd8ff, 27vw 17vh #fff1e8, 40vw 31vh #fff1e8, 53vw 27vh #ffe9b8,
+    65vw 15vh #fff1e8, 78vw 36vh #cfd8ff, 89vw 21vh #fff1e8, 4vw 24vh #fff1e8;
+}
+
+.sun { position: absolute; right: 16%; bottom: calc(var(--strip) + 20px); width: clamp(120px, 17vw, 230px); height: auto; }
+.moon { position: absolute; right: 5%; top: 92px; width: clamp(48px, 6vw, 88px); height: auto; }
+
+.cloud { position: absolute; height: auto; opacity: var(--cloud); animation: drift 40s ease-in-out infinite alternate; }
+.cloudA { left: 7%; top: 16%; width: clamp(96px, 13vw, 190px); }
+.cloudB { left: 62%; top: 26%; width: clamp(64px, 8vw, 120px); animation-duration: 55s; }
+.cloudC { left: 80%; top: 58%; width: clamp(80px, 10vw, 150px); animation-duration: 48s; animation-direction: alternate-reverse; }
+
+/* On the levels the scene sits behind text, so the sun shrinks and the clouds keep to the right. */
+.scenery:not(.noRoad) .sun { right: 9%; bottom: calc(var(--strip) + 56px); width: clamp(90px, 11vw, 150px); }
+.scenery:not(.noRoad) .cloudA { left: 56%; top: 11%; }
+.scenery:not(.noRoad) .cloudB { left: 84%; top: 19%; }
+.scenery:not(.noRoad) .cloudC { left: 72%; top: 30%; }
+
+.hillsFar, .hillsNear { position: absolute; left: 0; bottom: var(--strip); display: block; }
+.hillsFar { fill: var(--far); }
+.hillsNear { fill: var(--near); }
+
+/* The road along the bottom of every level, with the hero riding past. */
+.road {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--strip);
+  background: linear-gradient(#2f2b4d 0 4px, #474263 4px);
+}
+
+.road::before {
+  content: '';
+  position: absolute;
+  inset: 14px 0 auto 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, #f6e7b4 0 18px, transparent 18px 44px);
+}
+
+.rider { position: absolute; left: 0; bottom: 5px; width: 90px; height: auto; animation: ride 26s linear var(--delay, 0s) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rider { animation: none; left: 12%; }
+}
+
+.intro {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  /* Keeps the text clear of the sprites, which stand taller than the ground strip. */
+  padding: 16px 16px calc(16 * var(--u));
+}
+
+.s0 .tag { color: #b9d2ff; }
+.s0 h1 { font-size: clamp(26px, 6vw, 56px); color: var(--wh); text-shadow: 4px 4px 0 #e0608a, 8px 8px 0 var(--ink); }
+.sub { font-family: var(--press); font-size: clamp(10px, 1.6vw, 14px); color: #ffe3c4; }
+
+.start {
+  font-family: var(--press);
+  font-size: 14px;
+  color: var(--ink);
+  background: #ffd866;
+  border: 4px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 16px 22px;
+  cursor: pointer;
+  animation: blink 1s steps(2) infinite;
+}
+
+.start:focus-visible { outline: 3px solid var(--wh); outline-offset: 3px; }
+
+/* Grass verge, road, grass verge. */
+.ground {
+  position: relative;
+  flex: none;
+  height: var(--ground);
+  background: linear-gradient(
+    #9bd6a3 0 5px, #63a880 5px 24%, #2f2b4d 24% calc(24% + 5px),
+    #474263 calc(24% + 5px) 76%, #2f2b4d 76% calc(76% + 5px), #4c8a6c calc(76% + 5px)
+  );
+}
+
+.ground::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, #f6e7b4 0 30px, transparent 30px 70px);
+}
+
+.hero {
+  position: absolute;
+  left: 50%;
+  bottom: 36%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: calc(3 * var(--u));
+  align-items: flex-end;
+}
+
+.heroSprite { width: calc(14 * var(--u)); height: auto; flex: none; }
+.motoSprite { width: calc(30 * var(--u)); height: auto; flex: none; }
+
+/* ── Level 1 ───────────────────────────────────── */
+.year { width: 100%; height: clamp(140px, 26vh, 240px); display: block; background: var(--k); border: 4px solid var(--wh); }
+.axis { display: flex; justify-content: space-between; font-family: var(--press); font-size: 8px; color: var(--lg); padding: 0 4px; }
+
+/* ── Level 2 ───────────────────────────────────── */
+.map { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+
+.tile {
+  aspect-ratio: 1;
+  border: 4px solid var(--k);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px;
+  font-family: var(--press);
+  font-size: 9px;
+  color: var(--k);
+  box-shadow: inset -6px -6px 0 rgba(0, 0, 0, 0.25);
+}
+
+.page .tile b { font-family: var(--press); font-weight: 400; font-size: clamp(11px, 1.8vw, 16px); color: var(--k); }
+.page .tile.hot, .page .tile.hot b { color: var(--wh); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; color: var(--lg); }
+.legend i { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--k); vertical-align: -2px; margin-right: 6px; }
+
+/* ── Level 3 ───────────────────────────────────── */
+.arena { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 20px; align-items: center; }
+.boss { width: min(100%, 260px); margin: auto; display: block; animation: bob 1.2s steps(2) infinite; }
+.hp { height: 22px; border: 3px solid var(--wh); background: var(--k); margin: 8px 0 4px; }
+.hp i { display: block; height: 100%; background: var(--rd); transition: width 1.6s steps(12); }
+
+/* ── Level 4 ───────────────────────────────────── */
+.clock { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 3px; align-items: end; height: 200px; border-bottom: 4px solid var(--wh); }
+.clock i { background: var(--bl); display: block; }
+.clock i.peak { background: var(--ye); }
+.clock i.night { background: var(--la); }
+.hours { display: grid; grid-template-columns: repeat(4, 1fr); font-family: var(--press); font-size: 8px; color: var(--wh); }
+
+/* ── Level 5 ───────────────────────────────────── */
+.inv { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 10px; }
+.slot { background: var(--k); border: 4px solid var(--lg); padding: 12px; display: grid; gap: 8px; justify-items: center; text-align: center; font-size: 14px; }
+.slot svg { width: 48px; height: 48px; }
+.slot .px { font-size: 10px; color: var(--ye); }
+.word { font-family: var(--press); font-size: clamp(28px, 7vw, 64px); color: var(--lm); text-shadow: 4px 4px 0 var(--gr); }
+
+/* ── Level 6 and bonus level ───────────────────── */
+.quest { border-left: 6px solid var(--or); padding-left: 12px; margin: 12px 0; }
+.quest .px { font-size: 9px; color: var(--bl); }
+
+/* ── Level 7 ───────────────────────────────────── */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { background: var(--nv); border: 3px solid var(--la); padding: 6px 10px; font-size: 15px; }
+.chips em { font-style: normal; color: var(--ye); font-family: var(--press); font-size: 9px; margin-left: 6px; }
+
+/* ── Level 8 ───────────────────────────────────── */
+.party { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: center; }
+.partyPal { width: 120px; height: 120px; animation: bob 1s steps(2) infinite; }
+
+/* ── Level 10 ──────────────────────────────────── */
+.deck .s10 { align-items: center; }
+
+.card {
+  width: min(100%, 640px);
+  background: var(--nv);
+  border: 6px solid var(--ye);
+  box-shadow: inset 0 0 0 4px var(--or), 10px 10px 0 var(--k);
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.cardTop { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; }
+.cardSprite { width: 96px; height: auto; background: var(--k); border: 4px solid var(--wh); padding: 6px; }
+.card h3 { font-size: clamp(14px, 2.6vw, 20px); color: var(--ye); }
+.attr .row { grid-template-columns: 4.5em minmax(0, 1fr) 3.5em; }
+.saved { font-family: var(--press); font-size: 12px; color: var(--lm); text-align: center; background: var(--k); border: 3px solid var(--lm); padding: 10px 14px; animation: blink 1s steps(2) infinite; }
+
+/* ── Responsive ────────────────────────────────── */
+@media (max-width: 760px) {
+  .split { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .arena { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .party { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 620px) {
+  .map { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
